@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt mức tăng ròng tối thiểu 4 bài (+10 pp trên 40 cặp) để thay đổi có ích thực tế. Cho tối đa 2 hồi quy thường, 0 hồi quy protected và 0 lỗi critical để giới hạn rủi ro. Giới hạn tăng token 20% để khống chế chi phí context. Báo p và CI để định lượng bất định, giữ significance tắt và alpha 0,10 để quyết định dựa vào các ngưỡng vận hành đã chốt. Registry yêu cầu smoke 3/3. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
