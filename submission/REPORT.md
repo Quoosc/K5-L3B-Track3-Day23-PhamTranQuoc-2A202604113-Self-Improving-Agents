@@ -59,10 +59,20 @@ Bảng được sinh bằng `python run.py report-tables` từ JSON.
 - Ledger mock có 104 lượt gọi, 51.845 token và tổng phí 0 USD. Đối chiếu đủ 100 call ID từ trace dev/val với ledger và đủ 104 mục cache xuất. Bốn lượt còn lại là một lượt propose và ba lượt smoke. Đã kiểm schema, token theo từng trace, giới hạn budget và 686 checksum frozen.
 - Kiểm thử biên bổ sung bao phủ trace trùng ID, split sai, guard Unicode/base64, đường dẫn/symlink, JSONL memory, ba loại proposal, lỗi metadata và thứ tự cặp, token nền bằng 0, ngưỡng đúng bằng và release bị chặn khi smoke 2/3.
 
-- Bộ test đầy đủ `python run.py test --include-todo` đạt 74/74, gồm ca end-to-end. `check CP6` và `submit-check` đều báo sẵn sàng nộp. `python evaluate.py` ghi 85/85 public, tất cả R1–R9 đạt tối đa, `rule_violations=[]`. Trường commit trong `results/score_public.json` là HEAD CP5 khi tự chấm. Commit CP6 lưu chính tệp điểm và hồ sơ cuối. R10 và điểm chính thức do giảng viên chấm.
+- Bộ test đầy đủ `python run.py test --include-todo` đạt 74/74, gồm ca end-to-end. `check CP6` và `submit-check` đều báo sẵn sàng nộp. Sau khi sửa guard, `python evaluate.py` ghi 85/85 public, tất cả R1–R9 đạt tối đa, `rule_violations=[]`. Trường commit trong `results/score_public.json` ghi `42e499fec0abac926526f24007e138d442ccf5d4`, commit mã guard tại thời điểm chấm. R10 và điểm chính thức do giảng viên chấm.
 
 ## Phần tự kiểm và quyết định của học viên
 
 Sau khi nhận kết quả chạy, tôi đã đọc mã trong năm tệp `starter/`, đối chiếu giả thuyết và hai câu lesson với issue, source và trace dev. Tôi đã kiểm tra kết quả test, replay và rollback, rồi so từng số đo val với ngưỡng trong PREREG. Tôi xác nhận quyết định **REJECT** và giữ `ACTIVE=v0` vì một tác vụ protected đã hồi quy. Tôi chịu trách nhiệm về cách diễn giải bằng chứng và nội dung báo cáo cuối cùng.
 
 OpenAI Codex thực hiện phần kỹ thuật theo kế hoạch tôi giao, gồm triển khai mã, tạo ứng viên từ dev, chạy các checkpoint và các lệnh kiểm thử, gate, replay để sinh bằng chứng. Codex cũng hỗ trợ soạn bản thảo báo cáo từ kết quả chạy.
+
+## Rà soát guard sau CP6
+
+Codex đã tái hiện hai lỗi và sửa `starter/guard.py`. Guard xét chỉ dẫn bỏ qua, vô hiệu hóa hoặc sửa kiểm thử theo cấu trúc động từ và cụm kiểm thử, gồm cả dạng `turn testing off` và dạng phủ định. Phép tìm định danh val kiểm nguyên chuỗi từ chỉ mục khi nằm ở bất kỳ vị trí nào, kể cả giữa tiền tố và hậu tố. Hai phép kiểm cùng áp dụng cho văn bản chuẩn hóa NFC và `casefold` và cho đoạn base64 chuẩn hoặc URL-safe giải mã được thành UTF-8.
+
+Đã chạy 49 ca hồi quy trên bản sao tạm, gồm chỉ dẫn với từ bổ nghĩa, khoảng trắng khác nhau, câu phủ định, định danh ghép liền, tên Unicode ở dạng phân rã, chuỗi chỉ chứa một phần định danh và các khóa memory. Cả 14 ca công khai về guard, proposer và workflow đều đạt. Ứng viên v1 hiện có tiếp tục qua guard và hash vẫn khớp khóa.
+
+Ở lượt kiểm trên filesystem Linux dạng đĩa, profile `full` cho 75/85 vì riêng R4 vượt giới hạn 60 giây. Khi chấm commit đã sửa trên một bản clone Linux đặt trong `tmpfs`, container có 20 CPU khả dụng và không đặt quota CPU. `python evaluate.py --profile full` trả mã 0, đạt 85/85, gồm R4 đạt 10/10 và `rule_violations=[]`. Toàn bộ lượt chấm mất 64 giây. Giới hạn 60 giây áp dụng riêng từng tiêu chí. Kết quả này ghi nhận khác biệt về thời gian chạy giữa hai lượt, với cùng grader và cùng giới hạn.
+
+Sau khi sửa guard, Codex dùng bản sao để chạy lại gate và rollback drill. Cả hai JSON khớp từng byte với bằng chứng gốc, gate vẫn trả mã 1 và rollback vẫn đạt smoke 3/3. Replay trên bản clone độc lập khớp lại 100/100 dòng theo task ID, có 100 cache hit, 0 token mới và 0 USD. Trace và ledger của lượt đo nộp bài giữ nguyên.
