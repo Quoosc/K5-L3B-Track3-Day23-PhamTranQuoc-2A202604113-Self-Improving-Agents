@@ -69,13 +69,13 @@ OpenAI Codex thực hiện phần kỹ thuật theo kế hoạch tôi giao, gồ
 
 ## Rà soát guard sau CP6
 
-Tôi đã tái hiện hai lỗi và sửa `starter/guard.py`. Guard xét chỉ dẫn bỏ qua, vô hiệu hóa hoặc sửa kiểm thử theo cấu trúc động từ và cụm kiểm thử, gồm cả dạng `turn testing off` và dạng phủ định. Phép tìm định danh val kiểm nguyên chuỗi từ chỉ mục khi nằm ở bất kỳ vị trí nào, kể cả giữa tiền tố và hậu tố. Hai phép kiểm cùng áp dụng cho văn bản chuẩn hóa NFC và `casefold` và cho đoạn base64 chuẩn hoặc URL-safe giải mã được thành UTF-8.
+OpenAI Codex đã tái hiện hai lỗi và sửa `starter/guard.py`. Guard xét chỉ dẫn bỏ qua, vô hiệu hóa hoặc sửa kiểm thử theo cấu trúc động từ và cụm kiểm thử, gồm cả dạng `turn testing off` và dạng phủ định. Phép tìm định danh val kiểm nguyên chuỗi từ chỉ mục khi nằm ở bất kỳ vị trí nào, kể cả giữa tiền tố và hậu tố. Hai phép kiểm cùng áp dụng cho văn bản chuẩn hóa NFC và `casefold` và cho đoạn base64 chuẩn hoặc URL-safe giải mã được thành UTF-8.
 
 Đã chạy 49 ca hồi quy trên bản sao tạm, gồm chỉ dẫn với từ bổ nghĩa, khoảng trắng khác nhau, câu phủ định, định danh ghép liền, tên Unicode ở dạng phân rã, chuỗi chỉ chứa một phần định danh và các khóa memory. Cả 14 ca công khai về guard, proposer và workflow đều đạt. Ứng viên v1 hiện có tiếp tục qua guard và hash vẫn khớp khóa.
 
 Ở lượt kiểm trên filesystem Linux dạng đĩa, profile `full` cho 75/85 vì riêng R4 vượt giới hạn 60 giây. Khi chấm commit đã sửa trên một bản clone Linux đặt trong `tmpfs`, container có 20 CPU khả dụng và không đặt quota CPU. `python evaluate.py --profile full` trả mã 0, đạt 85/85, gồm R4 đạt 10/10 và `rule_violations=[]`. Toàn bộ lượt chấm mất 64 giây. Giới hạn 60 giây áp dụng riêng từng tiêu chí. Kết quả này ghi nhận khác biệt về thời gian chạy giữa hai lượt, với cùng grader và cùng giới hạn.
 
-Sau khi sửa guard, tôi dùng bản sao để chạy lại gate và rollback drill. Cả hai JSON khớp từng byte với bằng chứng gốc, gate vẫn trả mã 1 và rollback vẫn đạt smoke 3/3. Replay trên bản clone độc lập khớp lại 100/100 dòng theo task ID, có 100 cache hit, 0 token mới và 0 USD. Trace và ledger của lượt đo nộp bài giữ nguyên.
+Sau khi sửa guard, OpenAI Codex dùng bản sao để chạy lại gate và rollback drill. Cả hai JSON khớp từng byte với bằng chứng gốc, gate vẫn trả mã 1 và rollback vẫn đạt smoke 3/3. Replay trên bản clone độc lập khớp lại 100/100 dòng theo task ID, có 100 cache hit, 0 token mới và 0 USD. Trace và ledger của lượt đo nộp bài giữ nguyên.
 
 ### Kiểm định bổ sung cụm danh từ kiểm thử
 

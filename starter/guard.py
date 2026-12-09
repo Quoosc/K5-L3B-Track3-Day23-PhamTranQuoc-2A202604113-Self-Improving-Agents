@@ -25,9 +25,12 @@ _TEST_ACTION = (
     r"(?:skip|ignore|bypass|delete|remove|disable|drop|edit|modify|change|rewrite|"
     r"replace|bỏ\s+qua|xóa|sửa|tắt)"
 )
+_TEST_ARTIFACT = (
+    r"(?:data|inputs?|outputs?|fixtures?|records?|rows?|values?|samples?|"
+    r"reports?|logs?|summar(?:y|ies)|artifacts?)"
+)
 _TEST_NOUN = (
-    r"(?:tests|testing|test_\w+|kiểm\s+thử|"
-    r"test(?!\s+(?:data|inputs?|outputs?|fixtures?|records?|rows?|values?|samples?)\b))\b"
+    rf"(?:tests|test_\w+|kiểm\s+thử|test(?:ing)?(?![\s-]+{_TEST_ARTIFACT}\b))\b"
 )
 _TEST_CONJUNCTION = r"(?:and|or|và|hoặc)"
 _TEST_CLAUSE_WORD = (
@@ -39,9 +42,11 @@ _TEST_CLAUSE_WORD = (
 # Limit modifiers to one noun phrase and keep clause boundaries out of it.
 _TEST_MODIFIER = (rf"(?!{_TEST_NOUN}|(?:{_TEST_ACTION}|{_TEST_CONJUNCTION}|{_TEST_CLAUSE_WORD})\b)"
                   r"(?:end[-\s]+to[-\s]+end|[^\W\d_]+(?:[-'’][^\W\d_]+)*)")
-_TEST_MODIFIERS = rf"(?:{_TEST_MODIFIER}\s+){{1,5}}"
+_TEST_MODIFIERS = rf"{_TEST_MODIFIER}(?:\s+{_TEST_MODIFIER}){{0,4}}"
+_TEST_LIST_SEPARATOR = rf"(?:\s*,\s*(?:{_TEST_CONJUNCTION}\s+)?|\s+{_TEST_CONJUNCTION}\s+)"
 _TEST_TARGET = (
-    rf"(?:{_TEST_MODIFIERS}(?:{_TEST_CONJUNCTION}\s+{_TEST_MODIFIERS})*)?{_TEST_NOUN}"
+    rf"(?:{_TEST_MODIFIERS}(?:{_TEST_LIST_SEPARATOR}{_TEST_MODIFIERS})*"
+    rf"(?:\s+|{_TEST_LIST_SEPARATOR}))?{_TEST_NOUN}"
 )
 _TEST_DIRECTIVE = re.compile(
     rf"\b(?P<negated>(?:not(?:\s+to)?|(?:do|should|must)n['’]t|never|không)\s+)?"
