@@ -63,6 +63,6 @@ Bảng được sinh bằng `python run.py report-tables` từ JSON.
 
 ## Phần tự kiểm và quyết định của học viên
 
-Sau khi nhận kết quả chạy, tôi, Phạm Trấn Quốc, đã đọc mã trong năm tệp `starter/`, đối chiếu giả thuyết và hai câu lesson với issue, source và trace dev. Tôi đã kiểm tra kết quả test, replay và rollback, rồi so từng số đo val với ngưỡng trong PREREG. Tôi xác nhận quyết định **REJECT** và giữ `ACTIVE=v0` vì một tác vụ protected đã hồi quy. Tôi chịu trách nhiệm về cách diễn giải bằng chứng và nội dung báo cáo cuối cùng.
+Sau khi nhận kết quả chạy, tôi đã đọc mã trong năm tệp `starter/`, đối chiếu giả thuyết và hai câu lesson với issue, source và trace dev. Tôi đã kiểm tra kết quả test, replay và rollback, rồi so từng số đo val với ngưỡng trong PREREG. Tôi xác nhận quyết định **REJECT** và giữ `ACTIVE=v0` vì một tác vụ protected đã hồi quy. Tôi chịu trách nhiệm về cách diễn giải bằng chứng và nội dung báo cáo cuối cùng.
 
 OpenAI Codex thực hiện phần kỹ thuật theo kế hoạch tôi giao, gồm triển khai mã, tạo ứng viên từ dev, chạy các checkpoint và các lệnh kiểm thử, gate, replay để sinh bằng chứng. Codex cũng hỗ trợ soạn bản thảo báo cáo từ kết quả chạy.

@@ -16,6 +16,6 @@
 
    **CHƯA ĐO**. Giảng viên đo held-out sau freeze trên cả v0 và ứng viên đã khóa. Val tăng từ 20/40 lên 28/40, với hai hồi quy và một hồi quy protected. Những số này chưa đủ để kết luận mức độ overfit trên held-out.
 
-   Tôi là Phạm Trấn Quốc và thực hiện bài này theo hình thức cá nhân. Tôi giao OpenAI Codex phần triển khai 11 hàm trong năm tệp Python, tạo đề xuất từ dữ liệu dev và chạy dự án qua các checkpoint. Các lượt test, gate và replay tạo bằng chứng trong hồ sơ do Codex chạy. Codex hỗ trợ tổng hợp kết quả và soạn bản thảo báo cáo, phản tư.
+   Tôi thực hiện bài này theo hình thức cá nhân. Tôi giao OpenAI Codex phần triển khai 11 hàm trong năm tệp Python, tạo đề xuất từ dữ liệu dev và chạy dự án qua các checkpoint. Các lượt test, gate và replay tạo bằng chứng trong hồ sơ do Codex chạy. Codex hỗ trợ tổng hợp kết quả và soạn bản thảo báo cáo, phản tư.
 
    Sau bàn giao, tôi đã tự đọc mã và nội dung báo cáo, đối chiếu từng câu lesson với issue, source và trace dev, kiểm kết quả test và replay, rồi so các chỉ số của gate với PREREG. Tôi xác nhận giữ v0 vì kết quả val có một hồi quy protected. Tôi quyết định cách diễn giải kết quả và chịu trách nhiệm về nội dung nộp cuối cùng.
