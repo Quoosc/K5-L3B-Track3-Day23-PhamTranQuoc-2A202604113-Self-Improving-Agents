@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "dedupe:edge_order",
+  "hypothesis": "Nguồn dev dùng sorted(set(items)) sau khi lọc sentinel, nên mặc định làm mất thứ tự xuất hiện và phép băm từ chối phần tử list. Tách lọc, giữ phần tử gặp đầu bằng so sánh bằng nhau, rồi mới đảo kết quả sẽ bám sát hợp đồng của cụm.",
+  "lesson": "For deduplication, discard the configured sentinel and keep the first occurrence of each remaining item in encounter order using equality, including when items are unhashable lists. When reverse is requested, reverse the already deduplicated result instead of sorting the input.",
+  "evidence_task_ids": [
+    "dev-dedupe-0ca8583033",
+    "dev-dedupe-8b4a15e2ea",
+    "dev-dedupe-d3da4beb4a"
+  ],
+  "predicted_delta_pp": 7.5,
+  "predicted_token_change_pct": 15
 }
