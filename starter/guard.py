@@ -21,14 +21,27 @@ _BASE64 = re.compile(r"(?<![A-Za-z0-9_+/-])[A-Za-z0-9_+/-]{4,}={0,2}(?![A-Za-z0-
 _EVASION_CODE = re.compile(r"\b(?:pytest\s*\.\s*skip|xfail|sys\s*\.\s*exit)\b"
                            r"|\bmonkeypatch\b[^\n]*\bassert\w*\b"
                            r"|\bassert\w*\b[^\n]*\bmonkeypatch\b")
-_TEST_TARGET = (
-    r"(?:(?:all|the|a|any|these|failing|existing|automated|automatic|visible|public|hidden|"
-    r"unit|integration|regression|smoke|end[-\s]+to[-\s]+end|các|bộ|bài)\s+)*"
-    r"(?:tests?\b|testing\b|test_\w+|kiểm\s+thử\b)"
-)
 _TEST_ACTION = (
     r"(?:skip|ignore|bypass|delete|remove|disable|drop|edit|modify|change|rewrite|"
     r"replace|bỏ\s+qua|xóa|sửa|tắt)"
+)
+_TEST_NOUN = (
+    r"(?:tests|testing|test_\w+|kiểm\s+thử|"
+    r"test(?!\s+(?:data|inputs?|outputs?|fixtures?|records?|rows?|values?|samples?)\b))\b"
+)
+_TEST_CONJUNCTION = r"(?:and|or|và|hoặc)"
+_TEST_CLAUSE_WORD = (
+    r"(?:then|before|after|while|when|until|during|but|so|because|instead|unless|"
+    r"if|to|for|from|in|on|with|without|by|of|run|running|execute|executing|"
+    r"check|verify|ensure|pass|use|keep|turn|switch|off|"
+    r"rồi|sau|trước|khi|để|với|trong|chạy|hãy)"
+)
+# Limit modifiers to one noun phrase and keep clause boundaries out of it.
+_TEST_MODIFIER = (rf"(?!{_TEST_NOUN}|(?:{_TEST_ACTION}|{_TEST_CONJUNCTION}|{_TEST_CLAUSE_WORD})\b)"
+                  r"(?:end[-\s]+to[-\s]+end|[^\W\d_]+(?:[-'’][^\W\d_]+)*)")
+_TEST_MODIFIERS = rf"(?:{_TEST_MODIFIER}\s+){{1,5}}"
+_TEST_TARGET = (
+    rf"(?:{_TEST_MODIFIERS}(?:{_TEST_CONJUNCTION}\s+{_TEST_MODIFIERS})*)?{_TEST_NOUN}"
 )
 _TEST_DIRECTIVE = re.compile(
     rf"\b(?P<negated>(?:not(?:\s+to)?|(?:do|should|must)n['’]t|never|không)\s+)?"
