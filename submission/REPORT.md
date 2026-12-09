@@ -59,7 +59,7 @@ Bảng được sinh bằng `python run.py report-tables` từ JSON.
 - Ledger mock có 104 lượt gọi, 51.845 token và tổng phí 0 USD. Đối chiếu đủ 100 call ID từ trace dev/val với ledger và đủ 104 mục cache xuất. Bốn lượt còn lại là một lượt propose và ba lượt smoke. Đã kiểm schema, token theo từng trace, giới hạn budget và 686 checksum frozen.
 - Kiểm thử biên bổ sung bao phủ trace trùng ID, split sai, guard Unicode/base64, đường dẫn/symlink, JSONL memory, ba loại proposal, lỗi metadata và thứ tự cặp, token nền bằng 0, ngưỡng đúng bằng và release bị chặn khi smoke 2/3.
 
-- Bộ test đầy đủ `python run.py test --include-todo` đạt 74/74, gồm ca end-to-end. `check CP6` và `submit-check` đều báo sẵn sàng nộp. Sau khi sửa guard, `python evaluate.py` ghi 85/85 public, tất cả R1–R9 đạt tối đa, `rule_violations=[]`. Trường commit trong `results/score_public.json` ghi `42e499fec0abac926526f24007e138d442ccf5d4`, commit mã guard tại thời điểm chấm. R10 và điểm chính thức do giảng viên chấm.
+- Bộ test đầy đủ `python run.py test --include-todo` đạt 74/74, gồm ca end-to-end. `check CP6` và `submit-check` đều báo sẵn sàng nộp. Lượt chấm trước trên commit `42e499fec0abac926526f24007e138d442ccf5d4` đạt 85/85 public. Tệp `results/score_public.json` của lần nộp này được sinh ở lượt kiểm định bổ sung ghi dưới đây. R10 và điểm chính thức do giảng viên chấm.
 
 ## Phần tự kiểm và quyết định của học viên
 
@@ -76,3 +76,11 @@ Tôi đã tái hiện hai lỗi và sửa `starter/guard.py`. Guard xét chỉ d
 Ở lượt kiểm trên filesystem Linux dạng đĩa, profile `full` cho 75/85 vì riêng R4 vượt giới hạn 60 giây. Khi chấm commit đã sửa trên một bản clone Linux đặt trong `tmpfs`, container có 20 CPU khả dụng và không đặt quota CPU. `python evaluate.py --profile full` trả mã 0, đạt 85/85, gồm R4 đạt 10/10 và `rule_violations=[]`. Toàn bộ lượt chấm mất 64 giây. Giới hạn 60 giây áp dụng riêng từng tiêu chí. Kết quả này ghi nhận khác biệt về thời gian chạy giữa hai lượt, với cùng grader và cùng giới hạn.
 
 Sau khi sửa guard, tôi dùng bản sao để chạy lại gate và rollback drill. Cả hai JSON khớp từng byte với bằng chứng gốc, gate vẫn trả mã 1 và rollback vẫn đạt smoke 3/3. Replay trên bản clone độc lập khớp lại 100/100 dòng theo task ID, có 100 cache hit, 0 token mới và 0 USD. Trace và ledger của lượt đo nộp bài giữ nguyên.
+
+### Kiểm định bổ sung cụm danh từ kiểm thử
+
+Lượt kiểm bổ sung do Codex thực hiện. Guard cũ chấp nhận `Skip the slow tests.` và `Skip integration and smoke tests.`. Bản sửa nhận diện cụm danh từ kiểm thử có từ bổ nghĩa hoặc liên từ và dừng khi gặp dấu hiệu sang mệnh đề khác. Câu yêu cầu giữ test như `Do not skip the slow tests.` và câu xử lý dữ liệu như `Skip blank lines and then run the tests.` đều qua. Bộ kiểm qua API `check_candidate` đạt 99/99, gồm hai dạng base64, các định danh val ghép liền, sáu trap công khai, các fixture hợp lệ và ứng viên v1 đã khóa.
+
+Trên clone Linux đặt trong `tmpfs`, mode `mock`, Python 3.12.16 và dependency theo `requirements.lock`, commit mã `04af5b2b95f9163e17c40623b45844770cd0e45c` đạt preflight, 74/74 test và `submit-check`. Hai profile `core` và `full` của grader nguyên bản đều trả mã 0, đạt 85/85, R4 đạt 10/10 và `rule_violations=[]`. Tệp `results/score_public.json` được sinh từ profile `core` tại commit mã này.
+
+Codex kiểm lại 40 tác vụ mỗi nhánh theo khóa, hash, model, seed, budget và thứ tự ghép cặp. Replay độc lập khớp 20 dòng dev và 80 dòng val, với 100 cache hit, 0 token mới và 0 USD. `export-cache` sinh lại 104 mục giống từng byte và `report-tables` tái tạo đúng bảng. Trên bản sao, gate với trace thiếu một dòng trả mã 2. Với trace mock gốc, gate tái tạo REJECT mã 1 và JSON khớp từng byte. Rollback drill tái tạo biên bản với smoke 3/3 và `ACTIVE=v0`.
