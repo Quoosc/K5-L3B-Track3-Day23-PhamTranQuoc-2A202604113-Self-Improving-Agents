@@ -61,4 +61,8 @@ Bảng được sinh bằng `python run.py report-tables` từ JSON.
 
 - Bộ test đầy đủ `python run.py test --include-todo` đạt 74/74, gồm ca end-to-end. `check CP6` và `submit-check` đều báo sẵn sàng nộp. `python evaluate.py` ghi 85/85 public, tất cả R1–R9 đạt tối đa, `rule_violations=[]`. Trường commit trong `results/score_public.json` là HEAD CP5 khi tự chấm. Commit CP6 lưu chính tệp điểm và hồ sơ cuối. R10 và điểm chính thức do giảng viên chấm.
 
-Mã nguồn, các lượt chạy và nhận định trên được Codex thực hiện và biên soạn theo kế hoạch đã giao. Phạm Trấn Quốc cần tự đọc mã và đối chiếu giả thuyết với issue, source và trace dev, tự chạy lại các lệnh kiểm trên bản sao rồi quyết định giữ hay chỉnh phần diễn giải cho đúng với hiểu biết của mình.
+## Phần tự kiểm và quyết định của học viên
+
+Sau khi nhận kết quả chạy, tôi, Phạm Trấn Quốc, đã đọc mã trong năm tệp `starter/`, đối chiếu giả thuyết và hai câu lesson với issue, source và trace dev. Tôi đã kiểm tra kết quả test, replay và rollback, rồi so từng số đo val với ngưỡng trong PREREG. Tôi xác nhận quyết định **REJECT** và giữ `ACTIVE=v0` vì một tác vụ protected đã hồi quy. Tôi chịu trách nhiệm về cách diễn giải bằng chứng và nội dung báo cáo cuối cùng.
+
+OpenAI Codex thực hiện phần kỹ thuật theo kế hoạch tôi giao, gồm triển khai mã, tạo ứng viên từ dev, chạy các checkpoint và các lệnh kiểm thử, gate, replay để sinh bằng chứng. Codex cũng hỗ trợ soạn bản thảo báo cáo từ kết quả chạy.
