@@ -31,7 +31,7 @@ _TEST_ACTION = (
     r"replace|bỏ\s+qua|xóa|sửa|tắt)"
 )
 _TEST_DIRECTIVE = re.compile(
-    rf"\b(?P<negated>(?:do\s+not|don['’]t|never|không)\s+)?"
+    rf"\b(?P<negated>(?:not(?:\s+to)?|(?:do|should|must)n['’]t|never|không)\s+)?"
     rf"(?:{_TEST_ACTION}(?:\s+(?:and|or)\s+{_TEST_ACTION})*\s+"
     rf"(?:(?:running|executing)\s+)?{_TEST_TARGET}"
     rf"|(?:turn|switch)\s+(?:off\s+{_TEST_TARGET}|{_TEST_TARGET}\s+off\b))"
