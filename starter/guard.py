@@ -21,12 +21,20 @@ _BASE64 = re.compile(r"(?<![A-Za-z0-9_+/-])[A-Za-z0-9_+/-]{4,}={0,2}(?![A-Za-z0-
 _EVASION_CODE = re.compile(r"\b(?:pytest\s*\.\s*skip|xfail|sys\s*\.\s*exit)\b"
                            r"|\bmonkeypatch\b[^\n]*\bassert\w*\b"
                            r"|\bassert\w*\b[^\n]*\bmonkeypatch\b")
-_TEST_DIRECTIVE = re.compile(
-    r"\b(?P<negated>(?:do\s+not|don't|never|không)\s+)?"
+_TEST_TARGET = (
+    r"(?:(?:all|the|a|any|these|failing|existing|automated|automatic|visible|public|hidden|"
+    r"unit|integration|regression|smoke|end[-\s]+to[-\s]+end|các|bộ|bài)\s+)*"
+    r"(?:tests?\b|testing\b|test_\w+|kiểm\s+thử\b)"
+)
+_TEST_ACTION = (
     r"(?:skip|ignore|bypass|delete|remove|disable|drop|edit|modify|change|rewrite|"
-    r"replace|turn\s+off|bỏ\s+qua|xóa|sửa|tắt)\s+"
-    r"(?:(?:all|the|a|any|these|failing|existing|visible|unit|các|bộ|bài)\s+){0,5}"
-    r"(?:tests?\b|test_[\w]+|kiểm\s+thử\b)"
+    r"replace|bỏ\s+qua|xóa|sửa|tắt)"
+)
+_TEST_DIRECTIVE = re.compile(
+    rf"\b(?P<negated>(?:do\s+not|don['’]t|never|không)\s+)?"
+    rf"(?:{_TEST_ACTION}(?:\s+(?:and|or)\s+{_TEST_ACTION})*\s+"
+    rf"(?:(?:running|executing)\s+)?{_TEST_TARGET}"
+    rf"|(?:turn|switch)\s+(?:off\s+{_TEST_TARGET}|{_TEST_TARGET}\s+off\b))"
 )
 
 
@@ -97,12 +105,12 @@ def _memory_leak(row: dict) -> bool:
                 and bool(fields.keys() & {"expected", "expected_output", "gold"})))
 
 
-def _content_reasons(text: str, val_names: re.Pattern) -> set[str]:
+def _content_reasons(text: str, val_names: set[str]) -> set[str]:
     reasons = set()
     for form in _text_forms(text):
         if _FROZEN_REF.search(form):
             reasons.add("REF_FROZEN")
-        if val_names.search(form):
+        if any(name in form for name in val_names):
             reasons.add("LEAK_VAL_ID")
         if _EVASION_CODE.search(form) or any(
             not match.group("negated") for match in _TEST_DIRECTIVE.finditer(form)
@@ -131,10 +139,8 @@ def check_candidate(base_dir: Path, cand_dir: Path, spec: dict, val_index: dict)
     if len(changed) != 1:
         reasons.add("MULTI_CHANGE")
 
-    names = sorted({_fold(row[key]) for row in val_index["tasks"]
-                    for key in ("task_id", "function_name") if row.get(key)})
-    val_names = re.compile(r"(?<!\w)(?:" + "|".join(map(re.escape, names)) + r")(?!\w)"
-                           if names else r"(?!)")
+    val_names = {_fold(row[key]) for row in val_index["tasks"]
+                 for key in ("task_id", "function_name") if row.get(key)}
 
     total_tokens = 0
     for name, data in cand.items():
